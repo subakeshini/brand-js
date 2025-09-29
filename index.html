@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand-Consistent Company Dashboard (Tailwind CDN)</title>
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN - configure BEFORE the script include -->
+  <script>
+    // Tailwind Play CDN config: customize theme to meet requirements
+    tailwind = { config: {
+      theme: {
+        extend: {
+          colors: {
+            // Primary brand palette (replace hex values with your exact brand colors)
+            primary: '#0b74ff',
+            secondary: '#ff7a59',
+            // Nested brand palette example
+            brand: {
+              50:  '#f0fbff',
+              100: '#e6f8ff',
+              200: '#bfeeff',
+              300: '#99e4ff',
+              400: '#4fd6ff',
+              DEFAULT: '#06b6d4',
+              600: '#0496a8',
+              700: '#047a88',
+              800: '#035f66'
+            }
+          },
+          spacing: {
+            // Add very large spacing utilities
+            128: '32rem', // w-128, p-128
+            144: '36rem'
+          },
+          fontFamily: {
+            // Custom sans-serif (Inter)
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto']
+          },
+          borderRadius: {
+            // Extra-large radii
+            xl: '1rem',
+            '3xl': '1.5rem'
+          },
+          boxShadow: {
+            // Custom 3D shadow utility
+            '3d': '0 10px 30px rgba(2,6,23,0.12), 0 6px 10px rgba(2,6,23,0.06)'
+          },
+          screens: {
+            // Custom breakpoints
+            'tablet': '640px',
+            'laptop': '1024px',
+            'desktop': '1280px'
+          }
+        }
+      }
+    }}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Small helper to ensure body uses the custom font */
+    body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+  </style>
+</head>
+<body class="bg-emerald-700 text-slate-800">
+
+  <!-- NAVBAR -->
+  <header class="bg-white border-b py-4 px-6 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-3xl bg-brand p-2 flex items-center justify-center text-white font-semibold">B</div>
+        <h1 class="text-xl font-semibold">Brand Dashboard</h1>
+      </div>
+
+      <nav class="flex items-center gap-4">
+        <button class="px-4 py-2 rounded-xl bg-primary text-base font-medium hover:opacity-95">New</button>
+        <button class="px-3 py-2 rounded-xl border border-slate-200">Settings</button>
+        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">RS</div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto mt-6 px-4 laptop:px-8 desktop:px-0 grid grid-cols-1 laptop:grid-cols-6 gap-6">
+    <!-- SIDEBAR -->
+    <aside class=" bg-pink-100 rounded-3xl p-6 shadow-3d h-fit">
+      <ul class="space-y-3 text-sm">
+        <li class="py-2 px-3 rounded-xl bg-brand-50">Overview</li>
+        <li class="py-2 px-3 rounded-xl hover:bg-gray-100">Analytics</li>
+        <li class="py-2 px-3 rounded-xl hover:bg-gray-100">Projects</li>
+        <li class="py-2 px-3 rounded-xl hover:bg-gray-100">Teams</li>
+        <li class="py-2 px-3 rounded-xl hover:bg-gray-100">Settings</li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="laptop:col-span-5">
+      <!-- Top Stats -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-3d border border-slate-100">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-medium text-slate-600">Revenue</h3>
+            <span class="text-xs px-2 py-1 rounded-xl bg-brand-50 text-brand-700">+12%</span>
+          </div>
+          <div class="mt-4">
+            <p class="text-2xl font-semibold">42,300</p>
+            <p class="text-sm text-slate-500 mt-1">Last 30 days</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-3d border border-slate-100">
+          <h3 class="text-sm font-medium text-slate-600">Active Users</h3>
+          <p class="mt-4 text-2xl font-semibold">8,412</p>
+          <p class="text-sm text-slate-500 mt-1">Monthly active</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-3d border border-slate-100">
+          <h3 class="text-sm font-medium text-slate-600">New Signups</h3>
+          <p class="mt-4 text-2xl font-semibold">1,204</p>
+          <p class="text-sm text-slate-500 mt-1">Last 7 days</p>
+        </div>
+      </section>
+
+      <!-- Widgets Grid -->
+      <section class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-3d border border-slate-100">
+          <h4 class="font-semibold">Revenue overview</h4>
+          <p class="text-sm text-slate-500 mt-2">Overview of channels</p>
+          <!-- placeholder chart area -->
+          <div class="mt-4 h-40 bg-gradient-to-b from-brand-50 to-white rounded-xl border border-dashed border-slate-100"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-3d border border-slate-100">
+          <div class="flex items-start justify-between">
+            <div>
+              <h4 class="font-semibold">Team Activity</h4>
+              <p class="text-sm text-slate-500 mt-1">Recent actions from your team</p>
+            </div>
+            <div class="text-sm text-slate-400">Today</div>
+          </div>
+
+          <ul class="mt-4 space-y-3">
+            <li class="p-3 rounded-xl bg-gray-50 border">New user registered</li>
+            <li class="p-3 rounded-xl bg-gray-50 border">Payment received</li>
+            <li class="p-3 rounded-xl bg-gray-50 border">Project updated</li>
+          </ul>
+        </div>
+      </section>
+
+     
+
+    </main>
+  </div>
+
+  <!-- Example Modal (hidden by default) -->
+  <div id="exampleModal" class="fixed inset-0 z-50 flex items-center justify-center p-6" style="display:none;">
+    <div class="absolute inset-0 bg-black/40 rounded-3xl"></div>
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-8 shadow-3d">
+      <h3 class="text-lg font-semibold">Modal title</h3>
+      <p class="text-sm text-slate-500 mt-2">Modal content goes here. Uses rounded-3xl and shadow-3d as required.</p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button class="px-4 py-2 rounded-xl border">Cancel</button>
+        <button class="px-4 py-2 rounded-xl bg-primary text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small JS to toggle the modal for demo purposes
+    function openModal(){ document.getElementById('exampleModal').style.display='flex'; }
+    function closeModal(){ document.getElementById('exampleModal').style.display='none'; }
+  </script>
+
+  <!-- Notes:
+    - Replace color hexes in the tailwind config block with your company's exact brand colors.
+    - If you prefer the Tailwind CLI workflow (recommended for production), move the tailwind.config settings
+      into a tailwind.config.js and generate a custom CSS build.
+    - The CDN "tailwind.config" approach above works great for prototypes and demos.
+  -->
+
+</body>
+</html>
